@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability_MagicBolt
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   displayName: Magic Bolt
-  description: "Proyectil m\xE1gico."
+  description: Magic Missile.
   mpCost: 0
   effect: 0
   damageType: 1
@@ -26,4 +26,7 @@ MonoBehaviour:
   radius: 1
   buffMultiplier: 1.5
   buffDuration: 15
+  animType: 2
+  hitDelay: 0.4
+  recoverTime: 0.5
   vfxPrefab: {fileID: 0}

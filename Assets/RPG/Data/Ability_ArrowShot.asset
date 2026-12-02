@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability_ArrowShot
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   displayName: Arrow Shot
-  description: Disparo a distancia.
+  description: Shoot from a distance
   mpCost: 0
   effect: 0
   damageType: 0
@@ -26,4 +26,7 @@ MonoBehaviour:
   radius: 1
   buffMultiplier: 1.5
   buffDuration: 15
+  animType: 1
+  hitDelay: 0.4
+  recoverTime: 0.5
   vfxPrefab: {fileID: 0}

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d83e1bbdb6b7734bb8a38243374a4ad, type: 3}
   m_Name: Item_Ether
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  displayName: Ether
+  displayName: Mana
   icon: {fileID: 0}
   effect: {fileID: 11400000, guid: 08cf11681c936c84585f6abec25801c0, type: 2}

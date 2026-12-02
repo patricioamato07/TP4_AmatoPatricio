@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Tank
   role: 0
   isPlayerControlled: 1
-  prefab: {fileID: 0}
+  prefab: {fileID: 5923932002128065376, guid: d69002f799f9c9747871160957097f7d, type: 3}
   portrait: {fileID: 0}
   maxHP: 180
   maxMP: 30

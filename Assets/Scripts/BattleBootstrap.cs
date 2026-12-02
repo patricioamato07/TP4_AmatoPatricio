@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Instancia héroes (según PartySelection) y enemigos, y arranca la batalla.
+// Si UnitData.prefab tiene un modelo, se usa ese modelo (con su Animator); si no, una cápsula de color.
+// Unit, GridMovement y UnitAnimator se agregan por código: el prefab sólo necesita el modelo + Animator.
 public class BattleBootstrap : MonoBehaviour
 {
     [Serializable] public class EnemySpawn { public UnitData data; public Vector2Int cell; }
@@ -34,16 +36,24 @@ public class BattleBootstrap : MonoBehaviour
     {
         GameObject go;
         float yOff = 0f;
-        if (d.prefab) go = Instantiate(d.prefab);
+        bool hasModel = d.prefab != null;
+
+        if (hasModel) go = Instantiate(d.prefab);
         else
         {
             go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             go.GetComponent<Renderer>().material.color = ColorFor(d);
             yOff = 1f;
         }
+
         go.name = d.displayName;
+        // Héroes miran hacia +X (derecha), enemigos hacia -X.
+        go.transform.rotation = Quaternion.LookRotation(d.isPlayerControlled ? Vector3.right : Vector3.left);
+
+        if (!go.GetComponent<GridMovement>()) go.AddComponent<GridMovement>();
+        if (hasModel && !go.GetComponent<UnitAnimator>()) go.AddComponent<UnitAnimator>();
         var u = go.GetComponent<Unit>();
-        if (u == null) u = go.AddComponent<Unit>();
+        if (!u) u = go.AddComponent<Unit>();
         u.yOffset = yOff;
         u.Init(d, cell);
         atb.Register(u);

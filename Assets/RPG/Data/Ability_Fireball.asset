@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Ability_Fireball
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   displayName: Fireball
-  description: "Explosi\xF3n de radio 1 hasta 4 celdas de distancia."
+  description: Fire explosion that damages enemies within a 1 tile radius up to 4
+    tiles away.
   mpCost: 14
   effect: 0
   damageType: 1
@@ -26,4 +27,7 @@ MonoBehaviour:
   radius: 1
   buffMultiplier: 1.5
   buffDuration: 15
+  animType: 2
+  hitDelay: 0.4
+  recoverTime: 0.5
   vfxPrefab: {fileID: 0}

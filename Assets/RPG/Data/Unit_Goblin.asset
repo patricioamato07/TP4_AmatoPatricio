@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Goblin
   role: 4
   isPlayerControlled: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 6781710331965060591, guid: dd27187962729224cb11eb35a52d6bf4, type: 3}
   portrait: {fileID: 0}
   maxHP: 60
   maxMP: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability_PiercingShot
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   displayName: Piercing Shot
-  description: "Atraviesa 6 celdas en l\xEDnea recta."
+  description: Piercing attack that shoots through up to 6 tiles.
   mpCost: 10
   effect: 0
   damageType: 0
@@ -26,4 +26,7 @@ MonoBehaviour:
   radius: 1
   buffMultiplier: 1.5
   buffDuration: 15
+  animType: 3
+  hitDelay: 0.4
+  recoverTime: 0.5
   vfxPrefab: {fileID: 0}

@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Commander
   role: 3
   isPlayerControlled: 1
-  prefab: {fileID: 0}
+  prefab: {fileID: 7118977849153145499, guid: 1bb1f1fd24283fe4ba1796e73532b824, type: 3}
   portrait: {fileID: 0}
   maxHP: 120
   maxMP: 50

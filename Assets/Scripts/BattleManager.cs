@@ -59,14 +59,15 @@ public class BattleManager : MonoBehaviour
     public IEnumerator ExecuteDefend(Unit unit)
     {
         atb.Paused = true;
-        unit.Defend();
+        unit.Defend();                       // dispara el bool IsDefending del Animator
         hud.Announce("Defender");
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.6f);
         hud.Announce(null);
         atb.Paused = false;
     }
 
-    // Núcleo de acción: sirve para ataque básico, habilidades e ítems.
+    // Núcleo de acción: ataque básico, habilidades e ítems.
+    // Flujo: anuncio -> vista previa del área -> animación -> (hitDelay) golpe -> (recoverTime) cierre.
     public IEnumerator ExecuteAbility(Unit caster, Vector2Int aim, AbilityData ab)
     {
         if (!caster.TrySpendMP(ab.mpCost)) yield break;
@@ -76,7 +77,7 @@ public class BattleManager : MonoBehaviour
         caster.Movement.FaceTowards(grid.CellToWorld(aim));
         cam.FocusOn(caster.transform.position);
         hud.Announce(ab.displayName);
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.4f);
 
         var cells = AbilityResolver.GetAffectedCells(caster.Cell, aim, ab);
         grid.Highlight(1, cells, areaColor);
@@ -85,14 +86,18 @@ public class BattleManager : MonoBehaviour
         var pts = new List<Vector3> { caster.transform.position };
         foreach (var c in cells) pts.Add(grid.CellToWorld(c));
         cam.FocusOnPoints(pts);
-        yield return new WaitForSeconds(0.6f);
+        yield return new WaitForSeconds(0.4f);
+
+        // La animación arranca y el efecto se aplica en el instante del golpe.
+        if (caster.Anim != null) caster.Anim.PlayAbility(ab.animType);
+        yield return new WaitForSeconds(ab.hitDelay);
 
         if (ab.vfxPrefab)
             foreach (var c in cells) Destroy(Instantiate(ab.vfxPrefab, grid.CellToWorld(c), Quaternion.identity), 2f);
 
         AbilityResolver.Apply(caster, targets, ab);
         if (ab.effect == AbilityEffect.Damage) cam.Shake(0.25f, 0.18f);
-        yield return new WaitForSeconds(0.7f);
+        yield return new WaitForSeconds(ab.recoverTime);
 
         grid.Clear(1);
         hud.Announce(null);

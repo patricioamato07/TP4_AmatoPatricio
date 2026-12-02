@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Ogre
   role: 4
   isPlayerControlled: 0
-  prefab: {fileID: 0}
+  prefab: {fileID: 6542266750574561072, guid: 818440fa1a09949429f1b1ce33b33812, type: 3}
   portrait: {fileID: 0}
   maxHP: 140
   maxMP: 20

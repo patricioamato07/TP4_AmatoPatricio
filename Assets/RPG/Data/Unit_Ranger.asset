@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Ranger
   role: 1
   isPlayerControlled: 1
-  prefab: {fileID: 0}
+  prefab: {fileID: 3320096366046439738, guid: dce45e0a94be6db489147ff0f3bfd8cb, type: 3}
   portrait: {fileID: 0}
   maxHP: 100
   maxMP: 40

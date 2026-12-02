@@ -4,13 +4,14 @@ using UnityEngine;
 
 public class GridMovement : MonoBehaviour
 {
-    public float moveSpeed = 5f;
+    public float moveSpeed = 4f;   // celdas por segundo aprox.; ajustalo para que el pie no "patine" con la animación de correr
     public bool IsMoving { get; private set; }
 
     public IEnumerator MoveAlong(Unit unit, List<Vector2Int> path)
     {
         if (path == null || path.Count == 0) yield break;
         IsMoving = true;
+        if (unit.Anim != null) unit.Anim.SetMoving(true);
         GridManager.Instance.Move(unit, path[path.Count - 1]);   // reserva el destino de inmediato
         foreach (var cell in path)
         {
@@ -22,6 +23,7 @@ public class GridMovement : MonoBehaviour
                 yield return null;
             }
         }
+        if (unit.Anim != null) unit.Anim.SetMoving(false);
         IsMoving = false;
     }
 

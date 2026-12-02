@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability_RallyCry
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   displayName: Rally Cry
-  description: Aliados en radio 2 ganan x1.5 ataque por 15s.
+  description: Allies within a 2 tile radius get x1.5 more damage for 15s.
   mpCost: 10
   effect: 3
   damageType: 2
@@ -26,4 +26,7 @@ MonoBehaviour:
   radius: 2
   buffMultiplier: 1.5
   buffDuration: 15
+  animType: 3
+  hitDelay: 0.4
+  recoverTime: 0.5
   vfxPrefab: {fileID: 0}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability_Earthquake
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   displayName: Earthquake
-  description: "Da\xF1o en \xE1rea alrededor del Tank (radio 1)."
+  description: Area of Effect attack up to 1 tile.
   mpCost: 8
   effect: 0
   damageType: 0
@@ -26,4 +26,7 @@ MonoBehaviour:
   radius: 1
   buffMultiplier: 1.5
   buffDuration: 15
+  animType: 3
+  hitDelay: 0.4
+  recoverTime: 0.5
   vfxPrefab: {fileID: 0}

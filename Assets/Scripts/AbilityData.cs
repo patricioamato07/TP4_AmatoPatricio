@@ -4,6 +4,8 @@ public enum AbilityEffect { Damage, Heal, RestoreMP, BuffAttack }
 public enum DamageType { Physical, Magical, True }
 public enum TargetFilter { Enemies, Allies, Any }
 public enum AreaShape { Single, Line, Circle }
+// Qué trigger del Animator se dispara al usar la habilidad.
+public enum AbilityAnim { None, Attack, Cast, Special }
 
 [CreateAssetMenu(menuName = "RPG/Ability", fileName = "NewAbility")]
 public class AbilityData : ScriptableObject
@@ -27,6 +29,13 @@ public class AbilityData : ScriptableObject
     [Header("Buff")]
     public float buffMultiplier = 1.5f;
     public float buffDuration = 15f;
+
+    [Header("Animación")]
+    [Tooltip("Trigger del Animator que se dispara al lanzar")] public AbilityAnim animType = AbilityAnim.Attack;
+    [Tooltip("Segundos desde que arranca la animación hasta el momento del golpe (cuando se aplica el daño)")]
+    public float hitDelay = 0.5f;
+    [Tooltip("Segundos de espera tras el golpe, para que termine la animación")]
+    public float recoverTime = 0.6f;
 
     [Header("FX")]
     public GameObject vfxPrefab;

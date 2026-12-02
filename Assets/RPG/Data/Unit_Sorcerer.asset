@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Sorcerer
   role: 2
   isPlayerControlled: 1
-  prefab: {fileID: 0}
+  prefab: {fileID: 5865977532225809039, guid: becdf16d3a81ad246af44d06418139b1, type: 3}
   portrait: {fileID: 0}
   maxHP: 80
   maxMP: 80
